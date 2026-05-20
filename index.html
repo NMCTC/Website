@@ -565,7 +565,7 @@ footer{background:var(--navy-mid);border-top:1px solid rgba(201,168,76,0.15);pad
     </div>
         <div class="booking-form">
       <h3 class="form-title">Send an Enquiry</h3>
-      <form id="enquiryForm" onsubmit="submitForm(event)">
+      <form id="enquiryForm" onsubmit="submitForm(event)" action="https://formspree.io/f/xykvknnp" method="POST">
         <div class="form-row">
           <div class="form-group"><label>First Name</label><input type="text" name="entry.1776556516" placeholder="Your first name" required></div>
           <div class="form-group"><label>Last Name</label><input type="text" name="entry.1091232004" placeholder="Your last name" required></div>
@@ -598,26 +598,28 @@ footer{background:var(--navy-mid);border-top:1px solid rgba(201,168,76,0.15);pad
         var btn = document.getElementById('submitBtn');
         var note = document.getElementById('formNote');
         var data = new FormData(form);
-        var encoded = new URLSearchParams(data).toString();
         btn.textContent = 'Sending...';
         btn.disabled = true;
-        fetch('https://docs.google.com/forms/d/e/1FAIpQLSeW45bepkbYY3Yh-vsevB-cNSsK8Dxw4HgaapweD1QGHz0vxQ/formResponse', {
+        fetch('https://formspree.io/f/xykvknnp', {
           method: 'POST',
-          mode: 'no-cors',
-          headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-          body: encoded
-        }).then(function() {
-          btn.textContent = 'Sent! ✓';
-          btn.style.background = '#2d6a4f';
-          note.textContent = 'Thank you! Nicolas will be in touch within 24 hours.';
-          note.style.color = '#c9a84c';
-          form.reset();
+          body: data,
+          headers: {'Accept': 'application/json'}
+        }).then(function(response) {
+          if (response.ok) {
+            btn.textContent = 'Sent! ✓';
+            btn.style.background = '#2d6a4f';
+            note.textContent = 'Thank you! Nicolas will be in touch within 24 hours.';
+            note.style.color = '#c9a84c';
+            form.reset();
+          } else {
+            btn.textContent = 'Try Again';
+            btn.disabled = false;
+            note.textContent = 'Something went wrong. Please email nicolas@nmctc.com directly.';
+          }
         }).catch(function() {
-          btn.textContent = 'Sent! ✓';
-          btn.style.background = '#2d6a4f';
-          note.textContent = 'Thank you! Nicolas will be in touch within 24 hours.';
-          note.style.color = '#c9a84c';
-          form.reset();
+          btn.textContent = 'Try Again';
+          btn.disabled = false;
+          note.textContent = 'Something went wrong. Please email nicolas@nmctc.com directly.';
         });
       }
       </script>
